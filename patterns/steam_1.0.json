@@ -1,0 +1,48 @@
+{
+  "version": "steam_1.0",
+  "module": "GameAssembly.dll",
+  "executable": "33Immortals.exe",
+  "validatedAgainst": "Full-game CE table (Jonxpin/MultiPlayerH) + live Steam 1.0",
+  "patterns": {
+    "InfiniteStats": {
+      "status": "present",
+      "aob": "48 8B 40 18 EB 03 48 8B C7 0F 57 C0 0F 57 C9 F3 48 0F 2A C0 F3 0F 59 05",
+      "altAobs": [
+        "48 8B 40 18 EB 03 49 8B C6",
+        "48 8B 40 18 EB 03 48 8B C3 48 C1 F8 10 89 47 50",
+        "48 8B 40 18 EB 03 48 8B C7 0F 57 C0 0F 57 C9",
+        "48 8B 40 18 EB 03 48 8B C5 49 3B C6",
+        "48 8B 40 18 EB 03 48 8B C7 48 8B 5C 24 40"
+      ],
+      "overwriteBytes": 6,
+      "returnOffset": 9,
+      "description": "Damage / stat multiplier."
+    },
+    "CurrencyOnPickup": {
+      "status": "present",
+      "aob": "0F 11 34 08 0F 28 74 24 30 48 83 C4 40 5F C3 48 8D 0D * * * * E8 3F",
+      "hookAobs": [
+        "0F 11 34 08 0F 28 74 24 30 48 83 C4 40 5F C3 48 8D 0D 2C 89 4D 05 E8 4F 0E 31 00",
+        "0F 11 34 08 0F 28 74 24 30 48 83 C4 40 5F C3 48 8D 0D 2C 86 4D 05 E8 4F 0B 31 00",
+        "0F 11 34 08 0F 28 74 24 30 48 83 C4 40 5F C3 48 8D 0D 1C 7B 4D 05 E8 3F 00 31 00"
+      ],
+      "overwriteBytes": 9,
+      "returnOffset": 9,
+      "description": "Currency pickup multiply."
+    },
+    "QuestFeatComplete": {
+      "status": "present",
+      "aob": "8B 44 99 20 48 8B 5C 24 38",
+      "overwriteBytes": 5,
+      "returnOffset": 9,
+      "description": "Auto-complete quest progress reads."
+    },
+    "InfWeaponResource": {
+      "status": "present",
+      "aob": "4C 03 BC 24 88 00 00 00",
+      "overwriteBytes": 8,
+      "returnOffset": 8,
+      "description": "Clamp weapon resource after add."
+    }
+  }
+}

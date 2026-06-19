@@ -1,0 +1,126 @@
+<Window x:Class="Immortal33.Trainer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Immortal33.Trainer.ViewModels"
+        Title="33 Immortals Trainer" Height="520" Width="400"
+        MinHeight="480" MinWidth="360"
+        Background="{StaticResource BgBrush}"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Closing="OnWindowClosing">
+
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="33 Immortals" FontSize="18" FontWeight="Bold" Margin="0,0,0,8" />
+
+        <Border Grid.Row="1" Style="{StaticResource CompactCard}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}" FontSize="12" />
+                <Button Grid.Column="1" Content="Attach" Command="{Binding AttachCommand}" Width="72" Margin="8,0,6,0" Padding="8,5" />
+                <Button Grid.Column="2" Content="Detach" Command="{Binding DetachCommand}" Style="{StaticResource Secondary}" Width="72" Padding="8,5" />
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2" IsEnabled="{Binding ControlsEnabled}">
+            <!-- Damage -->
+            <Border Style="{StaticResource CompactCard}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <CheckBox IsChecked="{Binding DamageEnabled}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock Grid.Column="1" Text="Damage multiplier" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="{Binding DamageStatus}" Foreground="{StaticResource MutedBrush}" FontSize="11" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+            <Slider Minimum="1" Maximum="50" TickFrequency="1" IsSnapToTickEnabled="True"
+                    Value="{Binding DamageMultiplier}" Margin="4,0,4,4" />
+            <TextBlock Text="{Binding DamageMultiplierLabel}" HorizontalAlignment="Right" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,0,4,8" />
+
+            <!-- Currency -->
+            <Border Style="{StaticResource CompactCard}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <CheckBox IsChecked="{Binding ResourceEnabled}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock Grid.Column="1" Text="Currency on pickup" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="{Binding ResourceStatus}" Foreground="{StaticResource MutedBrush}" FontSize="11" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+            <Slider Minimum="1" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                    Value="{Binding ResourceMultiplier}" Margin="4,0,4,4" />
+            <TextBlock Text="{Binding ResourceMultiplierLabel}" HorizontalAlignment="Right" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,0,4,8" />
+
+            <!-- Quest -->
+            <Border Style="{StaticResource CompactCard}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <CheckBox IsChecked="{Binding QuestEnabled}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock Grid.Column="1" Text="Auto-complete quests" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="{Binding QuestStatus}" Foreground="{StaticResource MutedBrush}" FontSize="11" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Weapon resource -->
+            <Border Style="{StaticResource CompactCard}" Margin="0,4,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <CheckBox IsChecked="{Binding WeaponEnabled}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock Grid.Column="1" Text="Infinite weapon resource" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="{Binding WeaponStatus}" Foreground="{StaticResource MutedBrush}" FontSize="11" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Feat level -->
+            <Border Style="{StaticResource CompactCard}" Margin="0,8,0,0">
+                <StackPanel>
+                    <TextBlock Text="Set feat level" FontWeight="SemiBold" Margin="0,0,0,6" />
+                    <Grid Margin="0,0,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,4,0">
+                            <TextBlock Text="Current" FontSize="11" Foreground="{StaticResource MutedBrush}" />
+                            <Slider Minimum="0" Maximum="19" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding CurrentFeatLevel}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="4,0,4,0">
+                            <TextBlock Text="Target" FontSize="11" Foreground="{StaticResource MutedBrush}" />
+                            <Slider Minimum="0" Maximum="19" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding TargetFeatLevel}" />
+                        </StackPanel>
+                        <Button Grid.Column="2" Content="Apply" Command="{Binding SetFeatLevelCommand}" VerticalAlignment="Bottom" Padding="10,6" />
+                    </Grid>
+                    <TextBlock Text="{Binding FeatStatus}" TextWrapping="Wrap" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Window>
